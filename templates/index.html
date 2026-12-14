@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}{{ site_name }} — разработка сайтов на Python{% endblock %}
+{% block description %}<meta name="description" content="Веб-студия «Пиксель»: разработка сайтов и веб-сервисов на Python и Flask, дизайн, поисковая оптимизация и сопровождение.">{% endblock %}
+{% block bodyclass %}home{% endblock %}
+
+{% block page %}
+
+<section class="hero">
+    <div class="hwrap">
+        <div class="hero-grid">
+            <div class="col col-left">
+                <div>
+                    <h1>От идеи<br>до сайта —<br><span class="accent">без лишних слов</span></h1>
+                    <p class="hero-sub">Проектируем, разрабатываем и запускаем сайты под ключ —
+                       с чёткими сроками и прозрачными этапами работы.</p>
+                </div>
+                <div class="socials">
+                    <a class="soc" href="#" aria-label="ВКонтакте">VK</a>
+                    <a class="soc" href="#" aria-label="Telegram">TG</a>
+                    <a class="soc" href="#" aria-label="Behance">Be</a>
+                    <a class="soc" href="#" aria-label="GitHub">GH</a>
+                </div>
+            </div>
+            <div class="col col-right">
+                <div class="top-block">
+                    <p class="desc">Веб-студия полного цикла. Проектируем, разрабатываем и продвигаем
+                       сайты и веб-приложения на Python. Берём проект под ключ —
+                       от анализа предметной области и дизайна до запуска на хостинге и поисковой
+                       оптимизации — и сопровождаем его после запуска.</p>
+                    <a class="ghost" href="{{ url_for('main.about') }}">Подробнее →</a>
+                </div>
+                <div class="stats-wrap">
+                    <div class="stats-top"></div>
+                    <div class="stats">
+                        <div><b>95%</b><span>довольных клиентов</span></div>
+                        <div><b>125+</b><span>проектов реализовано</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light promo-section">
+    <div class="awrap">
+        <div class="banners-row">
+            <a class="promo-banner" href="{{ url_for('main.contacts') }}">
+                <span class="pb-text"><b>Запуск сайта от 2 недель</b><span>Чёткие сроки и прозрачные этапы работы</span></span>
+                <span class="pb-arrow">→</span>
+            </a>
+            <a class="promo-banner" href="{{ url_for('main.contacts') }}">
+                <span class="pb-text"><b>Бесплатный аудит сайта</b><span>Разберём ваш текущий сайт и дадим рекомендации</span></span>
+                <span class="pb-arrow">→</span>
+            </a>
+            <a class="promo-banner" href="{{ url_for('content.services') }}">
+                <span class="pb-text"><b>Ответим за 1 рабочий день</b><span>Быстро оценим задачу и предложим решение</span></span>
+                <span class="pb-arrow">→</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="awrap">
+        <span class="eyebrow">О студии «Пиксель»</span>
+        <h2 class="about-title">Помогаем бизнесу расти через разработку сайтов,
+            <span class="h-accent">дизайн и продвижение</span></h2>
+        <p class="about-sub">Небольшая команда senior-специалистов. Берём проект целиком —
+            от идеи и прототипа до запуска, аналитики и дальнейшего развития.</p>
+        <a class="tlink" href="{{ url_for('main.about') }}">О нас подробнее →</a>
+
+        <div class="features">
+            <div class="feat">
+                <div class="qmark">“</div>
+                <p class="quote">«Мы не просто делаем сайты — решаем задачу бизнеса. Сначала
+                    разбираемся, как клиент зарабатывает, и уже под это проектируем».</p>
+                <div class="who"><span class="av"></span><div><b>Артём Соколов</b><em>основатель и руководитель студии</em></div></div>
+            </div>
+            <div class="feat">
+                <div class="qmark">“</div>
+                <p class="quote">«Хороший дизайн — это не про „красиво“, а про понятно.
+                    Пользователь должен за секунду понять, что делать дальше».</p>
+                <div class="who"><span class="av"></span><div><b>Марина Лебедева</b><em>арт-директор</em></div></div>
+            </div>
+            <div class="feat">
+                <div class="qmark">“</div>
+                <p class="quote">«Пишем на Python так, чтобы сайт быстро работал и легко развивался.
+                    Код, который не стыдно передать и поддерживать».</p>
+                <div class="who"><span class="av"></span><div><b>Дмитрий Орлов</b><em>ведущий разработчик</em></div></div>
+            </div>
+        </div>
+
+        <div class="metrics">
+            <div class="metric"><b>4.9</b><span>Рейтинг на отзовиках</span></div>
+            <div class="metric"><b>50</b><span>В топ-50 студий рейтинга</span></div>
+            <div class="metric"><b>95%</b><span>Успешно сданных проектов</span></div>
+            <div class="metric"><b>20</b><span>Специалистов в команде</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-dark">
+    <div class="awrap">
+        <div class="works-head">
+            <div>
+                <span class="eyebrow">Портфолио</span>
+                <h2 class="works-title">Наши лучшие <span class="h-accent">проекты</span></h2>
+                <p class="works-sub">Собираем сайты и веб-сервисы, которые
+                    решают задачи бизнеса и приносят заявки — и на каждый проект есть измеримый результат.</p>
+            </div>
+        </div>
+        <div class="works">
+            <a class="work w1" href="{{ url_for('content.case_detail', slug='clinic-site') }}">
+                <span class="tag">Корпоративный сайт</span>
+                <span class="big">медея</span>
+                <div class="cap"><b>Клиника «Медея»</b><span>Сайт медцентра с онлайн-записью</span></div>
+            </a>
+            <a class="work w2" href="{{ url_for('content.case_detail', slug='school-portal') }}">
+                <span class="tag">Веб-приложение</span>
+                <span class="big">скилфокс</span>
+                <div class="cap"><b>Скилфокс</b><span>Портал онлайн-школы с кабинетами</span></div>
+            </a>
+            <a class="work w3" href="{{ url_for('content.case_detail', slug='app-redesign') }}">
+                <span class="tag">UX/UI-дизайн</span>
+                <span class="big">нимбус</span>
+                <div class="cap"><b>«Нимбус»</b><span>Редизайн интерфейса приложения</span></div>
+            </a>
+            <a class="work work-cta" href="{{ url_for('content.cases') }}">
+                <span class="arrow">↗</span>
+                <div class="cta-txt"><b>Смотреть все проекты</b><span>Ещё 120+ работ в портфолио студии — от лендингов до веб-сервисов на Python.</span></div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-light">
+    <div class="awrap">
+        <span class="eyebrow">Что мы делаем</span>
+        <h2 class="services-title">Наши <span class="h-accent">услуги</span></h2>
+        <a class="srow" href="{{ url_for('content.services') }}"><h3>Разработка</h3><p class="srow-desc">Корпоративные сайты и веб-приложения на Python/Flask.</p><span class="ar">↗</span></a>
+        <a class="srow" href="{{ url_for('content.services') }}"><h3>Дизайн</h3><p class="srow-desc">UX/UI-дизайн, фирменный стиль и прототипы.</p><span class="ar">↗</span></a>
+        <a class="srow" href="{{ url_for('content.services') }}"><h3>Продвижение</h3><p class="srow-desc">SEO-оптимизация и рост позиций в поиске.</p><span class="ar">↗</span></a>
+    </div>
+</section>
+{% endblock %}

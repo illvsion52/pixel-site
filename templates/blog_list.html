@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Блог — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Блог веб-студии «Пиксель»: статьи о разработке сайтов, дизайне, доступности, продвижении и управлении проектами.">{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Блог</span>
+    <h1>Статьи и <span class="h-accent">заметки</span></h1>
+    <p class="lead">Коротко о разработке, дизайне, доступности и продвижении сайтов —
+        делимся подходом студии и практическими советами.</p>
+</div>
+
+<div class="blog-filters">
+    <a href="{{ url_for('content.blog') }}" class="{{ 'active' if not active }}">Все статьи</a>
+    {% for cat in categories %}
+    <a href="{{ url_for('content.blog', category=cat) }}"
+       class="{{ 'active' if active == cat }}">{{ cat }}</a>
+    {% endfor %}
+</div>
+
+<div class="blog-grid">
+    {% for a in articles %}
+    <article class="post-card{{ ' featured' if loop.first and not active }}">
+        <span class="tag">{{ a.category }}</span>
+        <h3><a href="{{ url_for('content.article_detail', slug=a.slug) }}">{{ a.title }}</a></h3>
+        <p class="excerpt">{{ a.summary }}</p>
+        <div class="post-foot">
+            <div class="post-meta">
+                <span>{{ a.created_at.strftime('%d.%m.%Y') }}</span>
+                <span class="dot">·</span>
+                <span>{{ a.body|read_mins }} мин чтения</span>
+            </div>
+            <a class="post-more" href="{{ url_for('content.article_detail', slug=a.slug) }}">Читать →</a>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

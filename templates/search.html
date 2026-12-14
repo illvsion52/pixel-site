@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Поиск — {{ site_name }}{% endblock %}
+{% block bodyclass %}search-page-body{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Поиск</span>
+    <h1>Поиск <span class="h-accent">по сайту</span></h1>
+    <p class="lead">Ищите по услугам, кейсам, статьям блога и новостям студии.</p>
+</div>
+
+<form class="search-big" action="{{ url_for('main.search') }}" method="get" role="search">
+    <input type="search" name="q" value="{{ q }}" aria-label="Поиск по сайту" placeholder="Что ищем? Например: Flask, дизайн, SEO…" autofocus>
+    <button type="submit" class="btn btn-primary">Найти</button>
+</form>
+
+{% if q %}
+    <p class="search-summary">По запросу «<b>{{ q }}</b>» найдено результатов: <b>{{ total }}</b></p>
+
+    {% if total == 0 %}
+        <div class="search-empty">
+            <div class="se-icon">🔍</div>
+            <h2>Ничего не найдено</h2>
+            <p>Попробуйте изменить запрос или воспользуйтесь разделами сайта.</p>
+            <div class="se-links">
+                <a class="btn btn-ghost" href="{{ url_for('content.services') }}">Услуги</a>
+                <a class="btn btn-ghost" href="{{ url_for('content.cases') }}">Кейсы</a>
+                <a class="btn btn-ghost" href="{{ url_for('content.blog') }}">Блог</a>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if results.services %}
+    <section class="sr-group">
+        <h2 class="sr-h">Услуги <span class="sr-n">{{ results.services|length }}</span></h2>
+        <div class="sr-list">
+            {% for s in results.services %}
+            <a class="sr-card" href="{{ url_for('content.service_detail', slug=s.slug) }}">
+                <span class="sr-type">Услуга</span>
+                <span class="sr-title">{{ s.title }}</span>
+                <span class="sr-arrow">→</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if results.cases %}
+    <section class="sr-group">
+        <h2 class="sr-h">Кейсы <span class="sr-n">{{ results.cases|length }}</span></h2>
+        <div class="sr-list">
+            {% for c in results.cases %}
+            <a class="sr-card" href="{{ url_for('content.case_detail', slug=c.slug) }}">
+                <span class="sr-type">Кейс</span>
+                <span class="sr-title">{{ c.title }}</span>
+                <span class="sr-arrow">→</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if results.articles %}
+    <section class="sr-group">
+        <h2 class="sr-h">Статьи блога <span class="sr-n">{{ results.articles|length }}</span></h2>
+        <div class="sr-list">
+            {% for a in results.articles %}
+            <a class="sr-card" href="{{ url_for('content.article_detail', slug=a.slug) }}">
+                <span class="sr-type">Статья</span>
+                <span class="sr-title">{{ a.title }}</span>
+                <span class="sr-arrow">→</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    {% if results.news %}
+    <section class="sr-group">
+        <h2 class="sr-h">Новости <span class="sr-n">{{ results.news|length }}</span></h2>
+        <div class="sr-list">
+            {% for n in results.news %}
+            <a class="sr-card" href="{{ url_for('content.news', _anchor='news-' ~ n.id) }}">
+                <span class="sr-type">Новость</span>
+                <span class="sr-title">{{ n.title }}</span>
+                <span class="sr-arrow">→</span>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+{% else %}
+    <p class="search-hint">Введите запрос в поле выше, чтобы найти нужный раздел,
+        услугу, кейс или статью.</p>
+{% endif %}
+{% endblock %}

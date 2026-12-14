@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 600" fill="none" role="img" aria-label="Пример оформления проекта">
+  <defs>
+    <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8f9bd6"/>
+      <stop offset="1" stop-color="#b9a7d6"/>
+    </linearGradient>
+    <linearGradient id="scrp" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2f4bfd"/>
+      <stop offset="1" stop-color="#7d8fff"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="22" stdDeviation="28" flood-color="#10162c" flood-opacity="0.16"/>
+    </filter>
+    <filter id="shp" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#10162c" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <rect x="16" y="16" width="600" height="430" rx="16" fill="url(#scr)" filter="url(#sh)"/>
+  <rect x="16" y="16" width="600" height="48" rx="16" fill="#f1f3f9"/>
+  <rect x="16" y="40" width="600" height="24" fill="#f1f3f9"/>
+  <line x1="16" y1="64" x2="616" y2="64" stroke="#e7e9ef"/>
+  <circle cx="44" cy="40" r="6" fill="#f0685f"/>
+  <circle cx="66" cy="40" r="6" fill="#f6c045"/>
+  <circle cx="88" cy="40" r="6" fill="#54c15b"/>
+  <rect x="120" y="27" width="236" height="26" rx="13" fill="#ffffff" stroke="#e7e9ef"/>
+  <text x="136" y="44" font-family="Inter, Arial, sans-serif" font-size="12" fill="#8b93ad">pixel-studio.ru</text>
+
+  <rect x="56" y="150" width="300" height="28" rx="8" fill="#ffffff" fill-opacity="0.72"/>
+  <rect x="56" y="200" width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.88"/>
+  <rect x="56" y="274" width="360" height="14" rx="7" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="56" y="302" width="250" height="14" rx="7" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="56" y="330" width="430" height="14" rx="7" fill="#ffffff" fill-opacity="0.5"/>
+  <rect x="56" y="358" width="300" height="14" rx="7" fill="#ffffff" fill-opacity="0.5"/>
+
+  <rect x="16" y="16" width="600" height="430" rx="16" fill="none" stroke="#e7e9ef"/>
+
+  <rect x="520" y="330" width="156" height="252" rx="30" fill="#0c1020" filter="url(#shp)"/>
+  <rect x="532" y="342" width="132" height="228" rx="20" fill="url(#scrp)"/>
+  <rect x="556" y="372" width="84" height="12" rx="6" fill="#ffffff" fill-opacity="0.7"/>
+  <rect x="556" y="470" width="78" height="11" rx="5" fill="#ffffff" fill-opacity="0.6"/>
+  <rect x="556" y="492" width="52" height="11" rx="5" fill="#ffffff" fill-opacity="0.6"/>
+  <rect x="556" y="514" width="64" height="11" rx="5" fill="#ffffff" fill-opacity="0.6"/>
+</svg>

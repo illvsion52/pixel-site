@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Новости — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Новости веб-студии «Пиксель»: публикации о проектах, работе команды и развитии студии.">{% endblock %}
+{% block bodyclass %}news-page{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Новости</span>
+    <h1>Новости <span class="h-accent">студии</span></h1>
+    <p class="lead">Чем живёт «Пиксель»: запуски, новые услуги, свежие кейсы
+        и то, что мы считаем важным в разработке сайтов.</p>
+</div>
+
+<div class="news-grid">
+    {% for n in news %}
+    <article class="news-card" id="news-{{ n.id }}">
+        <time class="news-date" datetime="{{ n.created_at.strftime('%Y-%m-%d') }}">
+            {{ n.created_at.strftime('%d.%m.%Y') }}
+        </time>
+        <h2 class="news-title">{{ n.title }}</h2>
+        <p class="news-text">{{ n.body }}</p>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

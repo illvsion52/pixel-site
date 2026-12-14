@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ article.title }} — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="{{ article.summary|striptags|truncate(160, false, "…") }}">{% endblock %}
+{% block bodyclass %}article-page{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+    <a href="{{ url_for('content.blog') }}">Блог</a>
+    <span class="sep">/</span>
+    <span>{{ article.category }}</span>
+</nav>
+
+<article class="article">
+    <header class="article-head">
+        <span class="tag">{{ article.category }}</span>
+        <h1>{{ article.title }}</h1>
+        <p class="article-lead">{{ article.summary }}</p>
+        <div class="article-meta">
+            <span class="am-author">Команда «Пиксель»</span>
+            <span class="dot">·</span>
+            <span>{{ article.created_at.strftime('%d.%m.%Y') }}</span>
+            <span class="dot">·</span>
+            <span>{{ article.body|read_mins }} мин чтения</span>
+        </div>
+    </header>
+
+    <div class="article-body">
+        {% for b in blocks %}
+            {% if b.type == 'h' %}
+                <h2>{{ b.text }}</h2>
+            {% elif b.type == 'ul' %}
+                <ul>{% for it in b.points %}<li>{{ it }}</li>{% endfor %}</ul>
+            {% elif b.type == 'quote' %}
+                <blockquote>{{ b.text }}</blockquote>
+            {% else %}
+                <p>{{ b.text }}</p>
+            {% endif %}
+        {% endfor %}
+    </div>
+
+    <footer class="article-foot">
+        <a class="btn btn-ghost" href="{{ url_for('content.blog') }}">← Ко всем статьям</a>
+    </footer>
+</article>
+{% endblock %}

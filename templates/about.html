@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+{% block title %}О нас — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="О веб-студии «Пиксель»: команда, подход к разработке сайтов, технологии и принципы работы.">{% endblock %}
+{% block bodyclass %}about-page{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">О студии</span>
+    <h1>Небольшая команда, которая <span class="h-accent">делает сайты целиком</span></h1>
+    <p class="lead">«Пиксель» — веб-студия полного цикла. Проектируем, разрабатываем,
+       наполняем и продвигаем сайты на Python/Flask — без посредников и передачи проекта
+       «на сторону».</p>
+</div>
+
+<div class="about-stats">
+    <div class="ab-stat"><b>7</b><span>лет на рынке</span></div>
+    <div class="ab-stat"><b>125+</b><span>проектов запущено</span></div>
+    <div class="ab-stat"><b>95%</b><span>клиентов возвращаются</span></div>
+    <div class="ab-stat"><b>4</b><span>направления в команде</span></div>
+</div>
+
+<section class="about-sec">
+    <div class="about-head">
+        <span class="eyebrow">Наш подход</span>
+        <h2>Делаем не «сайты вообще», а инструменты для бизнеса</h2>
+    </div>
+    <div class="about-prose">
+        <p>Мы начинаем не с макета, а с задачи. Разбираемся, кто ваши клиенты, что
+           им важно и какой результат нужен бизнесу — и только потом беремся за структуру
+           и дизайн. Такой порядок избавляет от красивых, но бесполезных страниц.</p>
+        <p>Каждый проект ведёт одна команда от первого разговора до запуска: так ничего
+           не теряется при передаче между исполнителями. Пишем сайты на собственном коде,
+           поэтому контролируем скорость, безопасность и можем реализовать любую логику.</p>
+    </div>
+</section>
+
+<section class="about-sec">
+    <div class="about-head">
+        <span class="eyebrow">Принципы</span>
+        <h2>Во что мы верим</h2>
+    </div>
+    <div class="about-values">
+        <article class="val-card">
+            <span class="val-num">01</span>
+            <h3>Прозрачность</h3>
+            <p>Понятные сроки, этапы и стоимость. Вы всегда знаете, на каком этапе проект.</p>
+        </article>
+        <article class="val-card">
+            <span class="val-num">02</span>
+            <h3>Качество</h3>
+            <p>Чистый код, аккуратная вёрстка и внимание к деталям на каждом экране.</p>
+        </article>
+        <article class="val-card">
+            <span class="val-num">03</span>
+            <h3>Доступность</h3>
+            <p>Версия для слабовидящих по ГОСТ&nbsp;Р&nbsp;52872-2012 в каждом проекте.</p>
+        </article>
+        <article class="val-card">
+            <span class="val-num">04</span>
+            <h3>Ответственность</h3>
+            <p>Доводим проект до результата и остаёмся на связи после запуска.</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-sec">
+    <div class="about-head">
+        <span class="eyebrow">Процесс</span>
+        <h2>Как мы работаем</h2>
+    </div>
+    <div class="about-steps">
+        <article class="step-card">
+            <span class="step-n">1</span>
+            <h3>Обсуждаем задачу</h3>
+            <p>Разбираемся в бизнесе, целях и аудитории, фиксируем требования в ТЗ.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-n">2</span>
+            <h3>Проектируем</h3>
+            <p>Собираем структуру, прототипы и дизайн, согласуем всё до разработки.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-n">3</span>
+            <h3>Разрабатываем</h3>
+            <p>Пишем сайт на Python/Flask, наполняем контентом и тщательно тестируем.</p>
+        </article>
+        <article class="step-card">
+            <span class="step-n">4</span>
+            <h3>Запускаем и ведём</h3>
+            <p>Публикуем, обучаем работе с сайтом и поддерживаем его после запуска.</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-sec">
+    <div class="about-head">
+        <span class="eyebrow">Команда</span>
+        <h2>Кто работает над проектами</h2>
+        <p class="about-lead">Компактная команда senior-специалистов: каждый отвечает
+           за своё направление и напрямую общается с клиентом.</p>
+    </div>
+    <div class="about-team">
+        <article class="team-card">
+            <span class="team-ava">РП</span>
+            <h3>Руководитель проектов</h3>
+            <p>Планирует работу, держит сроки и отвечает за результат.</p>
+        </article>
+        <article class="team-card">
+            <span class="team-ava">Д</span>
+            <h3>UX/UI-дизайнер</h3>
+            <p>Отвечает за внешний вид, удобство и фирменный стиль.</p>
+        </article>
+        <article class="team-card">
+            <span class="team-ava">Р</span>
+            <h3>Разработчик</h3>
+            <p>Пишет backend на Python/Flask и адаптивный фронтенд.</p>
+        </article>
+        <article class="team-card">
+            <span class="team-ava">SEO</span>
+            <h3>SEO-специалист</h3>
+            <p>Готовит сайт к продвижению и растит позиции в поиске.</p>
+        </article>
+    </div>
+</section>
+
+<section class="about-sec">
+    <div class="about-head">
+        <span class="eyebrow">Технологии</span>
+        <h2>На чём мы работаем</h2>
+    </div>
+    <div class="stack-tags">
+        <span>Python</span>
+        <span>Flask</span>
+        <span>Jinja2</span>
+        <span>SQLite / PostgreSQL</span>
+        <span>HTML5 / CSS3</span>
+        <span>JavaScript</span>
+        <span>Адаптивная вёрстка</span>
+        <span>Git</span>
+    </div>
+</section>
+
+<section class="about-cta">
+    <h2>Расскажите о своём проекте</h2>
+    <p>Опишите задачу — мы оценим её и предложим решение. Консультация ни к чему
+       вас не обязывает.</p>
+    <div class="about-cta-actions">
+        <a class="btn btn-primary" href="{{ url_for('main.contacts') }}">Связаться с нами</a>
+        <a class="btn btn-light" href="{{ url_for('content.cases') }}">Смотреть кейсы</a>
+    </div>
+</section>
+{% endblock %}

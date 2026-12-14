@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{{ site_name }}{% endblock %}</title>
+    {% block description %}{% endblock %}
+    {% if request.endpoint is none or request.endpoint in ['main.search', 'auth.login', 'auth.register', 'auth.account', 'auth.admin'] %}
+    <meta name="robots" content="noindex, follow">
+    {% endif %}
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% if theme == 'accessible' %}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accessible.css') }}">
+    {% endif %}
+</head>
+<body class="theme-{{ theme }} {% block bodyclass %}{% endblock %}">
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+
+<header class="topnav">
+    <div class="topbar">
+        <a class="logo" href="{{ url_for('main.index') }}" aria-label="Пиксель, главная страница"{% if request.endpoint == 'main.index' %} aria-current="page"{% endif %}>Пиксель°</a>
+
+        <nav class="mainnav" aria-label="Главное меню">
+            {% for endpoint, label, related in [
+                ('main.about', 'О нас', []),
+                ('content.services', 'Услуги', ['content.service_detail']),
+                ('content.cases', 'Кейсы', ['content.case_detail']),
+                ('content.blog', 'Блог', ['content.article_detail']),
+                ('content.news', 'Новости', []),
+                ('main.contacts', 'Контакты', [])
+            ] %}
+            <a href="{{ url_for(endpoint) }}"{% if request.endpoint == endpoint %} aria-current="page"{% elif request.endpoint in related %} aria-current="location"{% endif %}>{{ label }}</a>
+            {% endfor %}
+            <a class="eye {{ 'on' if theme == 'accessible' }}"
+               href="{{ url_for('main.set_theme', mode='standard' if theme == 'accessible' else 'accessible') }}"
+               title="Версия для слабовидящих"
+               aria-label="{{ 'Вернуть обычную версию' if theme == 'accessible' else 'Версия для слабовидящих' }}">👁</a>
+        </nav>
+
+        <div class="htools">
+            <form class="search-form" action="{{ url_for('main.search') }}" method="get" role="search">
+                <input type="search" name="q" placeholder="Поиск" aria-label="Поиск по сайту">
+                <button type="submit" aria-label="Найти"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.65" y2="16.65"></line></svg></button>
+            </form>
+            {% if current_user %}
+                {% if current_user.role == 'admin' %}
+                <a class="login admin-link" href="{{ url_for('auth.admin') }}">Заявки{% if unread_count %} <span class="nav-badge">{{ unread_count }}</span>{% endif %}</a>
+                {% endif %}
+                <a class="nav-user" href="{{ url_for('auth.account') }}" title="Личный кабинет">{{ current_user.username }}</a>
+                <form method="post" action="{{ url_for('auth.logout') }}">
+                    <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+                    <button class="reg" type="submit">Выход</button>
+                </form>
+            {% else %}
+                <a class="login" href="{{ url_for('auth.login') }}">Вход</a>
+                <a class="reg" href="{{ url_for('auth.register') }}">Регистрация</a>
+            {% endif %}
+        </div>
+    </div>
+    {% set notices = get_flashed_messages(with_categories=true) %}
+    {% if notices %}
+    <div class="flash-notices">
+        {% for category, message in notices %}
+        <div class="flash flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}">{{ message }}</div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</header>
+
+<main id="main">
+{% block page %}
+    <div class="container page">
+        {% block content %}{% endblock %}
+    </div>
+{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <div class="fwrap">
+        <div class="ftop">
+            <div class="fbrand">
+                <div class="flogo">Пиксель°</div>
+                <p>Веб-студия полного цикла: разрабатываем сайты и веб-сервисы
+                   на Python/Flask, занимаемся дизайном и продвижением.</p>
+                <div class="fsoc">
+                    <a href="#" title="Telegram">Tg</a>
+                    <a href="#" title="ВКонтакте">Vk</a>
+                    <a href="#" title="WhatsApp">Wa</a>
+                </div>
+            </div>
+            <div class="fcol">
+                <h4>Навигация</h4>
+                <a href="{{ url_for('main.index') }}">Главная</a>
+                <a href="{{ url_for('content.services') }}">Услуги</a>
+                <a href="{{ url_for('content.cases') }}">Кейсы</a>
+                <a href="{{ url_for('content.blog') }}">Блог</a>
+                <a href="{{ url_for('content.news') }}">Новости</a>
+                <a href="{{ url_for('main.about') }}">О нас</a>
+                <a href="{{ url_for('main.contacts') }}">Контакты</a>
+            </div>
+            <div class="fcol">
+                <h4>Услуги</h4>
+                <a href="{{ url_for('content.service_detail', slug='web-development') }}">Корпоративные сайты</a>
+                <a href="{{ url_for('content.service_detail', slug='web-apps') }}">Веб-приложения</a>
+                <a href="{{ url_for('content.service_detail', slug='design') }}">UX/UI-дизайн</a>
+                <a href="{{ url_for('content.service_detail', slug='seo') }}">SEO-продвижение</a>
+                <a href="{{ url_for('main.sitemap') }}">Карта сайта</a>
+            </div>
+            <div class="fcol">
+                <h4>Контакты</h4>
+                <p class="em">hello@pixel-studio.ru</p>
+                <p class="em">+7 (900) 000-00-00</p>
+                <p>г. Москва, ул. Примерная, 1</p>
+                <p>Пн–Пт, 10:00–19:00</p>
+            </div>
+        </div>
+        <div class="fbot">
+            <span>© {{ current_year }} {{ site_name }}. Все права защищены.</span>
+            <a href="{{ url_for('main.sitemap') }}">Карта сайта</a>
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

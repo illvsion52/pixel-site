@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Заявки — {{ site_name }}{% endblock %}
+{% block bodyclass %}admin-page{% endblock %}
+
+{% block content %}
+<div class="admin-head">
+    <div>
+        <span class="eyebrow">Админ-раздел</span>
+        <h1>Заявки и сообщения</h1>
+    </div>
+    <div class="admin-counts">
+        <span><b>{{ messages|length }}</b> всего</span>
+        <span class="ac-new"><b>{{ unread }}</b> новых</span>
+    </div>
+</div>
+
+{% if messages %}
+<div class="admin-table">
+    <div class="atr atr-head">
+        <span>Дата</span>
+        <span>Отправитель</span>
+        <span>Тема</span>
+        <span>Сообщение</span>
+        <span>Действия</span>
+    </div>
+    {% for m in messages %}
+    <div class="atr{{ ' unread' if not m.is_read }}">
+        <span class="at-date">{{ m.created_at.strftime('%d.%m.%Y') }}<br><span class="at-time">{{ m.created_at.strftime('%H:%M') }}</span></span>
+        <span class="at-who">
+            <b>{{ m.name }}{% if not m.is_read %} <span class="dot-new" title="Новая">●</span>{% endif %}</b>
+            {% if '@' in m.email %}<a href="mailto:{{ m.email }}">{{ m.email }}</a>
+            {% else %}{{ m.email }}{% endif %}
+            {% if m.user_id %}<span class="at-reg">зарегистрирован</span>{% endif %}
+        </span>
+        <span class="at-subj">{{ m.subject or '—' }}</span>
+        <div class="at-body">
+            <p class="message-text">{{ m.body }}</p>
+            {% if m.user_id %}
+            {% if m.reply %}
+            <div class="message-reply">
+                <strong>Ответ студии</strong>
+                <p class="message-text">{{ m.reply }}</p>
+                <small>{{ m.replied_at.strftime('%d.%m.%Y, %H:%M') }}</small>
+            </div>
+            {% endif %}
+            <details class="reply-details">
+                <summary>{{ 'Изменить ответ' if m.reply else 'Ответить клиенту' }}</summary>
+                <form method="post" action="{{ url_for('auth.admin_reply', mid=m.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+                    <label for="reply-{{ m.id }}">Ответ в личный кабинет</label>
+                    <textarea id="reply-{{ m.id }}" name="reply" rows="4" maxlength="4000" required>{{ m.reply or '' }}</textarea>
+                    <button class="mini-btn" type="submit">Сохранить ответ</button>
+                </form>
+            </details>
+            {% else %}
+            <p class="reply-note">Гостевая заявка. Контакт указан отправителем.</p>
+            {% endif %}
+        </div>
+        <span class="at-actions">
+            {% if not m.is_read %}
+            <form method="post" action="{{ url_for('auth.admin_mark_read', mid=m.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+                <button class="mini-btn" type="submit">Прочитано</button>
+            </form>
+            {% else %}
+            <span class="read-badge">✓ прочитано</span>
+            {% endif %}
+            <form method="post" action="{{ url_for('auth.admin_delete', mid=m.id) }}"
+                  onsubmit="return confirm('Удалить эту заявку безвозвратно?')">
+                <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+                <button class="mini-btn danger" type="submit">Удалить</button>
+            </form>
+        </span>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="admin-empty">
+    <p>Заявок пока нет. Как только кто-то отправит форму на странице
+       «Контакты» или с кейса, обращения появятся здесь.</p>
+</div>
+{% endif %}
+{% endblock %}

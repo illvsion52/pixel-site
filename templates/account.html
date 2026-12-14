@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Личный кабинет — {{ site_name }}{% endblock %}
+{% block bodyclass %}account-page{% endblock %}
+
+{% block content %}
+<div class="account-head">
+    <span class="eyebrow">Личный кабинет</span>
+    <h1>Здравствуйте, {{ user.username }}</h1>
+    <p class="account-sub">{% if user.role == 'admin' %}Здесь ваши данные и доступ к управлению заявками студии.{% else %}Здесь — ваши данные и все заявки, которые вы отправляли студии.{% endif %}</p>
+</div>
+
+<div class="account-grid">
+    <aside class="account-profile">
+        <div class="ap-ava">{{ user.username[0]|upper }}</div>
+        <div class="ap-field"><span>Имя</span><b>{{ user.username }}</b></div>
+        <div class="ap-field"><span>E-mail</span><b>{{ user.email }}</b></div>
+        <div class="ap-field"><span>Роль</span>
+            <b>{{ 'Администратор' if user.role == 'admin' else 'Клиент' }}</b></div>
+        <div class="ap-field"><span>В системе с</span>
+            <b>{{ user.created_at.strftime('%d.%m.%Y') }}</b></div>
+        {% if user.role != 'admin' %}
+        <a class="btn btn-primary ap-btn" href="{{ url_for('main.contacts') }}">Оставить заявку</a>
+        {% endif %}
+    </aside>
+
+    <section class="account-orders">
+        {% if user.role == 'admin' %}
+        <div class="ao-head">
+            <h2>Заявки студии</h2>
+            <span class="ao-count" title="Новые заявки">{{ unread_count }}</span>
+        </div>
+        <div class="ao-empty">
+            <p>Новых заявок: {{ unread_count }}. В административном разделе можно просматривать обращения клиентов и отвечать на них.</p>
+            <a class="btn btn-primary" href="{{ url_for('auth.admin') }}">Все заявки студии</a>
+        </div>
+        {% else %}
+        <div class="ao-head">
+            <h2>Мои заявки</h2>
+            <span class="ao-count">{{ messages|length }}</span>
+        </div>
+
+        {% if messages %}
+        <div class="ao-list">
+            {% for m in messages %}
+            <article class="ao-item">
+                <div class="ao-top">
+                    <span class="ao-subj">{{ m.subject or 'Без темы' }}</span>
+                    <span class="ao-status {{ 'read' if m.is_read else 'new' }}">
+                        {{ 'Есть ответ' if m.reply else ('Обработана' if m.is_read else 'Новая') }}</span>
+                </div>
+                <p class="ao-body message-text">{{ m.body }}</p>
+                <span class="ao-date">{{ m.created_at.strftime('%d.%m.%Y, %H:%M') }}</span>
+                {% if m.reply %}
+                <div class="message-reply">
+                    <strong>Ответ студии</strong>
+                    <p class="message-text">{{ m.reply }}</p>
+                    <small>{{ m.replied_at.strftime('%d.%m.%Y, %H:%M') }}</small>
+                </div>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="ao-empty">
+            <p>Вы ещё не отправляли заявок. Опишите задачу на странице «Контакты» —
+               и она появится здесь со статусом обработки.</p>
+            <a class="btn btn-primary" href="{{ url_for('main.contacts') }}">Оставить заявку</a>
+        </div>
+        {% endif %}
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

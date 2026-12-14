@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Услуги — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Услуги веб-студии «Пиксель»: разработка сайтов, дизайн, продвижение и сопровождение. Описание услуг, стоимость и сроки.">{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Что мы делаем</span>
+    <h1>Наши <span class="h-accent">услуги</span></h1>
+    <p class="lead">Полный цикл работ по созданию и развитию сайтов — от проектирования
+        и дизайна до разработки на Python и продвижения в поиске.</p>
+</div>
+
+<div class="srow-list">
+    {% for s in services %}
+    <a class="srow" href="{{ url_for('content.service_detail', slug=s.slug) }}">
+        <h3>{{ s.title }}</h3>
+        <p class="srow-desc">{{ s.short }}</p>
+        <span class="ar">↗</span>
+    </a>
+    {% endfor %}
+</div>
+
+<p style="margin-top:48px;text-align:center">
+    <a class="btn btn-primary" href="{{ url_for('main.contacts') }}">Обсудить проект</a>
+    <a class="btn btn-ghost" href="{{ url_for('content.cases') }}">Смотреть кейсы</a>
+</p>
+{% endblock %}

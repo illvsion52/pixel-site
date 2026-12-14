@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Контакты — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Контакты веб-студии «Пиксель»: контактная информация и форма для отправки обращения.">{% endblock %}
+{% block bodyclass %}contacts-page{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Контакты</span>
+    <h1>Давайте <span class="h-accent">обсудим ваш проект</span></h1>
+    <p class="lead">Ответим в течение 2 часов в рабочее время. Опишите задачу — предложим
+       решение и сориентируем по цене и срокам. Консультация ни к чему вас не обязывает.</p>
+</div>
+
+<div class="contacts-grid">
+    <aside class="contacts-info">
+        <div class="ci-item">
+            <span class="ci-label">Телефон</span>
+            <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+        </div>
+        <div class="ci-item">
+            <span class="ci-label">E-mail</span>
+            <a href="mailto:hello@pixel-studio.ru">hello@pixel-studio.ru</a>
+        </div>
+        <div class="ci-item">
+            <span class="ci-label">Адрес</span>
+            <p>г. Москва, ул. Примерная, 1</p>
+        </div>
+        <div class="ci-item">
+            <span class="ci-label">Режим работы</span>
+            <p>Пн–Пт, с 10:00 до 19:00</p>
+        </div>
+        <div class="ci-social">
+            <a href="#" title="Telegram">Tg</a>
+            <a href="#" title="ВКонтакте">Vk</a>
+            <a href="#" title="WhatsApp">Wa</a>
+        </div>
+    </aside>
+
+    <div class="contacts-form-card">
+        {% if current_user and current_user.role == 'admin' %}
+        <h2>Заявки студии</h2>
+        <p class="cf-sub">Обращения клиентов доступны в административном разделе.</p>
+        <a class="btn btn-primary" href="{{ url_for('auth.admin') }}">Все заявки студии</a>
+        {% else %}
+        <h2>Напишите нам</h2>
+        <p class="cf-sub">Заполните форму — и мы свяжемся с вами, чтобы обсудить детали.</p>
+        <form class="contacts-form" action="{{ url_for('main.contacts') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+            <div class="form-two">
+                <label>Имя*
+                    <input type="text" name="name" placeholder="Как к вам обращаться" required>
+                </label>
+                <label>E-mail*
+                    <input type="email" name="email" placeholder="you@example.ru" required>
+                </label>
+            </div>
+            <label>Тема
+                <input type="text" name="subject" placeholder="Коротко о запросе">
+            </label>
+            <label>Сообщение*
+                <textarea name="body" rows="5" placeholder="Опишите задачу или задайте вопрос" required></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary">Отправить сообщение</button>
+            <p class="cf-consent">Нажимая «Отправить», вы соглашаетесь на обработку
+               персональных данных в соответствии с 152-ФЗ.</p>
+        </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

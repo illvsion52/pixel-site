@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}{{ service.title }} — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="{{ service.short|striptags|truncate(160, false, "…") }}">{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+    <a href="{{ url_for('content.services') }}">Услуги</a> / <span>{{ service.title }}</span>
+</nav>
+
+<div class="page-hero">
+    <span class="eyebrow">Услуга</span>
+    <h1>{{ service.title }}</h1>
+    <p class="lead">{{ service.short }}</p>
+
+    <div class="svc-meta">
+        <div class="svc-meta-item"><span>Стоимость</span><b>{{ service.price }}</b></div>
+        <div class="svc-meta-item"><span>Сроки</span><b>{{ service.duration }}</b></div>
+    </div>
+
+    <p style="margin-top:28px;text-align:center">
+        <a class="btn btn-primary" href="{{ url_for('main.contacts') }}">Рассчитать стоимость</a>
+        <a class="btn btn-ghost" href="{{ url_for('content.cases') }}">Смотреть кейсы</a>
+    </p>
+    <p class="svc-note">Точную смету рассчитываем вручную под вашу задачу — без автоматических обещаний «цены за минуту».</p>
+</div>
+
+<div class="service-intro">
+    <p>{{ service.body }}</p>
+</div>
+
+<section class="svc-section">
+    <div class="svc-two">
+        <div class="svc-card">
+            <h2>Кому подходит</h2>
+            <p>{{ service.audience }}</p>
+        </div>
+        <div class="svc-card">
+            <h2>Что входит в работу</h2>
+            <ul class="check-list">
+                {% for item in service.included.split('|') %}
+                <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+            <p class="svc-boundary">SEO-продвижение и платная поддержка после запуска — отдельные услуги.</p>
+        </div>
+    </div>
+</section>
+
+<section class="svc-section">
+    <h2 class="svc-h">Как формируется цена и сроки</h2>
+    <p class="svc-sub">Итоговая смета зависит от объёма и сложности. На цену и сроки влияют:</p>
+    <div class="price-factors">
+        {% for f in service.price_factors.split('|') %}
+        {% set pf = f.split('::') %}
+        <div class="pf"><b>{{ pf[0] }}</b><span>{{ pf[1] }}</span></div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="svc-section">
+    <h2 class="svc-h">Как мы работаем</h2>
+    <div class="steps">
+        {% for s in service.steps.split('|') %}
+        {% set st = s.split('::') %}
+        <div class="step"><span class="num">{{ '%02d' % loop.index }}</span><h3>{{ st[0] }}</h3><p>{{ st[1] }}</p></div>
+        {% endfor %}
+    </div>
+</section>
+
+{% if cases %}
+<section class="svc-section">
+    <h2 class="svc-h">Примеры наших работ</h2>
+    <div class="works works-svc">
+        {% for c in cases %}
+        <a class="work w{{ (loop.index0 % 4) + 1 }}" href="{{ url_for('content.case_detail', slug=c.slug) }}">
+            <span class="tag">{{ c.client }}</span>
+            <div class="cap"><b>{{ c.title }}</b><span>{{ c.result }}</span></div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="svc-section">
+    <h2 class="svc-h">Команда и технологии</h2>
+    <p class="svc-sub">{{ service.team }}</p>
+    <div class="stack-tags">
+        {% for t in service.stack.split('|') %}
+        <span>{{ t }}</span>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="svc-section">
+    <h2 class="svc-h">Частые вопросы</h2>
+    <div class="faq">
+        {% for q in service.faq.split('|') %}
+        {% set fq = q.split('::') %}
+        <details class="faq-item"><summary>{{ fq[0] }}</summary><p>{{ fq[1] }}</p></details>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="lead-section">
+    <div class="lead-grid">
+        <div class="lead-text">
+            <h2>Оставьте заявку</h2>
+            <p>Опишите задачу — ответим <b>в течение 2 часов</b> в рабочее время, предложим решение
+               и сориентируем по цене и срокам.</p>
+            <div class="contacts-inline">
+                <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+                <a href="mailto:hello@pixel-studio.ru">hello@pixel-studio.ru</a>
+            </div>
+        </div>
+        {% if current_user and current_user.role == 'admin' %}
+        <div class="lead-form">
+            <p>Обращения клиентов доступны в административном разделе.</p>
+            <a class="btn btn-primary" href="{{ url_for('auth.admin') }}">Все заявки студии</a>
+        </div>
+        {% else %}
+        <form class="lead-form" method="post" action="{{ url_for('main.contacts') }}">
+            <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+            <input type="hidden" name="subject" value="Заявка с услуги: {{ service.title }}">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="text" name="email" placeholder="Телефон или e-mail" required>
+            <textarea name="body" rows="3" placeholder="Коротко о задаче или ссылка на текущий сайт" required></textarea>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

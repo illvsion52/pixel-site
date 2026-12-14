@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Вход — {{ site_name }}{% endblock %}
+{% block bodyclass %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-wrap">
+    <div class="auth-card">
+        <span class="eyebrow">Вход</span>
+        <h1>Вход в аккаунт</h1>
+        <p class="auth-sub">Войдите, чтобы продолжить работу с сайтом.</p>
+        <form class="auth-form" method="post" action="{{ url_for('auth.login') }}">
+            <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+            {% if next_target %}
+            <input type="hidden" name="next" value="{{ next_target }}">
+            {% endif %}
+            <label>E-mail
+                <input type="email" name="email" value="{{ email or '' }}"
+                       placeholder="you@example.ru" required>
+            </label>
+            <label>Пароль
+                <input type="password" name="password" placeholder="Ваш пароль" required>
+            </label>
+            <button class="btn btn-primary" type="submit">Войти</button>
+        </form>
+        <p class="auth-alt">Нет аккаунта? <a href="{{ url_for('auth.register') }}">Зарегистрироваться</a></p>
+    </div>
+</div>
+{% endblock %}

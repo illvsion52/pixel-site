@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Кейсы — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Портфолио веб-студии «Пиксель»: примеры проектов, задачи, технические решения и результаты.">{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Портфолио</span>
+    <h1>Наши <span class="h-accent">проекты</span></h1>
+    <p class="lead">Реальные проекты студии: задача клиента, наше решение и измеримый
+        результат — от сайтов и лендингов до веб-сервисов на Python.</p>
+</div>
+
+<div class="works">
+    {% for c in cases %}
+    <a class="work w{{ (loop.index0 % 4) + 1 }}" href="{{ url_for('content.case_detail', slug=c.slug) }}">
+        <span class="tag">{{ c.client }}</span>
+        <div class="cap"><b>{{ c.title }}</b><span>{{ c.task }}</span></div>
+    </a>
+    {% endfor %}
+</div>
+
+<p style="margin-top:48px;text-align:center">
+    <a class="btn btn-primary" href="{{ url_for('main.contacts') }}">Обсудить проект</a>
+    <a class="btn btn-ghost" href="{{ url_for('content.services') }}">Наши услуги</a>
+</p>
+{% endblock %}

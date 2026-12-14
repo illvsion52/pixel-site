@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% block title %}{{ case.title }} — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="{{ case.result|striptags|truncate(160, false, "…") }}">{% endblock %}
+{% block bodyclass %}case-page{% endblock %}
+
+{% block content %}
+<nav class="breadcrumbs">
+    <a href="{{ url_for('content.cases') }}">Кейсы</a> / <span>{{ case.title }}</span>
+</nav>
+
+<div class="case-top">
+    <div class="case-top-text">
+        <span class="eyebrow">{{ case.client }} · {{ case.industry }}</span>
+        {% set hp = case.headline.split(':', 1) %}
+        <h1>{{ hp[0]|trim }}</h1>
+        {% if hp|length > 1 %}<p class="case-lead">{{ hp[1]|trim }}</p>{% endif %}
+
+        <dl class="case-facts">
+            <div class="fact"><dt>Сфера</dt><dd>{{ case.industry }}</dd></div>
+            <div class="fact"><dt>Тип проекта</dt><dd>{{ case.site_type }}</dd></div>
+            <div class="fact"><dt>Стек</dt><dd>{{ case.stack }}</dd></div>
+            <div class="fact"><dt>Сроки</dt><dd>{{ case.duration }}</dd></div>
+            <div class="fact"><dt>Команда</dt><dd>{{ case.team }}</dd></div>
+        </dl>
+
+        <p class="case-live"><a href="#">Открыть проект →</a></p>
+    </div>
+    <div class="case-top-media">
+        <img src="{{ url_for('static', filename='img/case-placeholder.svg') }}"
+             alt="Пример оформления проекта «{{ case.client }}»">
+    </div>
+</div>
+
+<section class="case-section">
+    <h2 class="case-h">Задача и отправная точка</h2>
+    <div class="case-ab">
+        <div class="ab">
+            <h3>С чем пришёл клиент</h3>
+            <p>{{ case.task }}</p>
+        </div>
+        <div class="ab">
+            <h3>Ограничения</h3>
+            <p>{{ case.constraints }}</p>
+        </div>
+    </div>
+    {% if case.pain_points %}
+    <ul class="case-points case-points-warn">
+        {% for p in case.pain_points.split('|') %}
+        <li>{{ p }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>
+
+{% if case.solution %}
+<section class="case-section">
+    <h2 class="case-h">Что мы сделали</h2>
+    <div class="solution-text">
+        {% for para in case.solution.split('|') %}
+        <p>{{ para|trim }}</p>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="case-section">
+    <h2 class="case-h">Ход работы и ключевые решения</h2>
+    <ol class="case-flow">
+        <li class="flow-step">
+            <span class="flow-ic">01</span>
+            <div class="flow-txt"><h3>Аналитика и проектирование</h3><p>{{ case.analytics }}</p></div>
+        </li>
+        <li class="flow-step">
+            <span class="flow-ic">02</span>
+            <div class="flow-txt"><h3>Дизайн и UX</h3><p>{{ case.design_ux }}</p></div>
+        </li>
+        <li class="flow-step">
+            <span class="flow-ic">03</span>
+            <div class="flow-txt"><h3>Техническая реализация</h3><p>{{ case.tech }}</p></div>
+        </li>
+    </ol>
+</section>
+
+<section class="case-section">
+    <h2 class="case-h">Результат</h2>
+    <div class="case-metrics">
+        {% for m in case.metrics.split('|') %}
+        {% set mt = m.split('::') %}
+        <div class="cmetric"><b>{{ mt[0] }}</b><span>{{ mt[1] }}</span></div>
+        {% endfor %}
+    </div>
+    <p class="case-result-text">{{ case.result }}</p>
+    {% if case.outcomes %}
+    <ul class="case-points case-points-ok">
+        {% for o in case.outcomes.split('|') %}
+        <li>{{ o }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>
+
+{% if case.review %}
+<section class="case-section">
+    <blockquote class="case-review">
+        <p>«{{ case.review }}»</p>
+        <cite>{{ case.review_author }}</cite>
+    </blockquote>
+</section>
+{% endif %}
+
+<section class="lead-section">
+    <div class="lead-grid">
+        <div class="lead-text">
+            <h2>Обсудим ваш проект</h2>
+            <p>{{ case.cta_text }}</p>
+            <div class="contacts-inline">
+                <a href="tel:+79000000000">+7 (900) 000-00-00</a>
+                <a href="mailto:hello@pixel-studio.ru">hello@pixel-studio.ru</a>
+            </div>
+        </div>
+        {% if current_user and current_user.role == 'admin' %}
+        <div class="lead-form">
+            <p>Обращения клиентов доступны в административном разделе.</p>
+            <a class="btn btn-primary" href="{{ url_for('auth.admin') }}">Все заявки студии</a>
+        </div>
+        {% else %}
+        <form class="lead-form" method="post" action="{{ url_for('main.contacts') }}">
+            <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+            <input type="hidden" name="subject" value="Заявка по кейсу: {{ case.title }}">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="text" name="email" placeholder="Телефон или e-mail" required>
+            <textarea name="body" rows="3" placeholder="Коротко о задаче" required></textarea>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+        </form>
+        {% endif %}
+    </div>
+</section>
+
+<p class="case-back"><a class="btn btn-ghost" href="{{ url_for('content.cases') }}">← Все кейсы</a></p>
+{% endblock %}

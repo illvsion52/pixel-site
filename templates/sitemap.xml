@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    {% for endpoint in ['main.index', 'main.about', 'content.services', 'content.cases', 'content.blog', 'content.news', 'main.contacts', 'main.sitemap'] %}
+    <url><loc>{{ url_for(endpoint, _external=True) }}</loc></url>
+    {% endfor %}
+    {% for endpoint, items in [('content.service_detail', services), ('content.case_detail', cases), ('content.article_detail', articles)] %}
+    {% for item in items %}
+    <url><loc>{{ url_for(endpoint, slug=item.slug, _external=True) }}</loc></url>
+    {% endfor %}
+    {% endfor %}
+</urlset>

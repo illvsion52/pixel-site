@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Карта сайта — {{ site_name }}{% endblock %}
+{% block description %}<meta name="description" content="Карта сайта веб-студии «Пиксель»: основные разделы, услуги, кейсы и статьи блога.">{% endblock %}
+{% block bodyclass %}sitemap-page{% endblock %}
+
+{% block content %}
+<div class="page-hero">
+    <span class="eyebrow">Навигация</span>
+    <h1>Карта <span class="h-accent">сайта</span></h1>
+    <p class="lead">Полный перечень разделов и страниц сайта на одной странице.</p>
+</div>
+
+<div class="sitemap-grid">
+    <section class="sitemap-col">
+        <h2>Основные разделы</h2>
+        <ul class="sitemap-list">
+            <li><a href="{{ url_for('main.index') }}">Главная</a></li>
+            <li><a href="{{ url_for('main.about') }}">О нас</a></li>
+            <li><a href="{{ url_for('content.services') }}">Услуги</a></li>
+            <li><a href="{{ url_for('content.cases') }}">Кейсы</a></li>
+            <li><a href="{{ url_for('content.blog') }}">Блог</a></li>
+            <li><a href="{{ url_for('content.news') }}">Новости</a></li>
+            <li><a href="{{ url_for('main.contacts') }}">Контакты</a></li>
+        </ul>
+    </section>
+
+    <section class="sitemap-col">
+        <h2>Услуги</h2>
+        <ul class="sitemap-list">
+            {% for s in services %}
+            <li><a href="{{ url_for('content.service_detail', slug=s.slug) }}">{{ s.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="sitemap-col">
+        <h2>Кейсы</h2>
+        <ul class="sitemap-list">
+            {% for c in cases %}
+            <li><a href="{{ url_for('content.case_detail', slug=c.slug) }}">{{ c.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="sitemap-col">
+        <h2>Статьи блога</h2>
+        <ul class="sitemap-list">
+            {% for a in articles %}
+            <li><a href="{{ url_for('content.article_detail', slug=a.slug) }}">{{ a.title }}</a></li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="sitemap-col">
+        <h2>Аккаунт и сервис</h2>
+        <ul class="sitemap-list">
+            {% if current_user %}
+            <li><a href="{{ url_for('auth.account') }}">Личный кабинет</a></li>
+            {% if current_user.role == 'admin' %}
+            <li><a href="{{ url_for('auth.admin') }}">Заявки (админ-раздел)</a></li>
+            {% endif %}
+            <li><form method="post" action="{{ url_for('auth.logout') }}">
+                <input type="hidden" name="csrf_token" value="{{ pixel_csrf_token() }}">
+                <button class="sitemap-action" type="submit">Выход</button>
+            </form></li>
+            {% else %}
+            <li><a href="{{ url_for('auth.login') }}">Вход</a></li>
+            <li><a href="{{ url_for('auth.register') }}">Регистрация</a></li>
+            {% endif %}
+            <li><a href="{{ url_for('main.search') }}">Поиск по сайту</a></li>
+            <li><a href="{{ url_for('main.sitemap') }}">Карта сайта</a></li>
+        </ul>
+    </section>
+</div>
+{% endblock %}
